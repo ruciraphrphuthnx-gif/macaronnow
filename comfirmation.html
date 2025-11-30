@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ยืนยันการจอง</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .confirmation-box { border: 1px solid #ccc; padding: 20px; max-width: 600px; margin: auto; }
+        .detail { margin-bottom: 10px; }
+        .detail span { font-weight: bold; }
+        #confirmButton { background-color: #d63384; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="confirmation-box">
+        <h2>ยืนยันการจอง</h2>
+        
+        <div class="detail">ชื่อ: <span id="displayCustomerName"></span></div>
+        <div class="detail">วันที่: <span id="displayDate"></span></div>
+        <div class="detail">เวลา: <span id="displayTime"></span></div>
+        <div class="detail">จำนวนคน: <span id="displayGuests"></span></div>
+
+        <p style="color: gray; margin-top: 20px;">ระบบได้บันทึกการจอง</p>
+    </div>
+
+    <script>
+        function getQueryParam(param) {
+            return new URLSearchParams(window.location.search).get(param);
+        }
+
+        document.getElementById("displayCustomerName").textContent =
+            decodeURIComponent(getQueryParam("name") || "ไม่พบชื่อ");
+
+        document.getElementById("displayDate").textContent =
+            getQueryParam("date") || "-";
+
+        document.getElementById("displayTime").textContent =
+            getQueryParam("time") || "-";
+
+        document.getElementById("displayGuests").textContent =
+            getQueryParam("guests") || "-";
+
